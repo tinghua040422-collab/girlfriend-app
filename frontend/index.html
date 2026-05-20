@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f2a0b5">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <title>小易日常</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="theme-bg-layer" id="themeBgLayer"></div>
+    <div class="app-container" id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-bow"><div class="header-bow-img"></div></div>
+            <h1>小易日常</h1>
+            <span class="header-date" id="headerDate"></span>
+        </header>
+
+        <!-- Daily Quote -->
+        <div class="quote-banner" id="quoteBanner">
+            <span class="quote-mark">"</span>
+            <span class="quote-text" id="quoteText"></span>
+            <span class="quote-mark">"</span>
+        </div>
+
+        <!-- Anniversary Countdown -->
+        <div class="anniversary-card card" id="anniversaryCard">
+            <div class="kuromi-portrait-bg"></div>
+            <div class="anniversary-heart"><span class="kuromi-deco"></span> 💕</div>
+            <div class="anniversary-text" id="anniversaryText">设置纪念日开始倒计时</div>
+            <div class="anniversary-days" id="anniversaryDays"></div>
+            <button class="anniversary-set" id="anniversarySet">💝 设置纪念日</button>
+        </div>
+
+        <!-- Period Tracker -->
+        <div class="period-card card" id="periodCard">
+            <div class="period-status" id="periodStatus">点击记录经期信息</div>
+        </div>
+
+        <!-- Food Wheel -->
+        <div class="wheel-card card" id="wheelCard">
+            <div class="wheel-card-inner">
+                <canvas class="wheel-mini" id="wheelMini" width="120" height="120"></canvas>
+                <div class="wheel-card-info">
+                    <div class="wheel-card-title">🎡 饮食大转盘</div>
+                    <div class="wheel-card-sub" id="wheelCardSub">不知道吃什么？转一转</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calorie Calculator -->
+        <div class="calorie-card card" id="calorieCard">
+            <div class="calorie-status" id="calorieStatus">🍱 热量计算器 · 点击记录每餐热量</div>
+        </div>
+
+        <!-- Weather -->
+        <div class="weather-card card" id="weatherCard">
+            <div class="weather-row">
+                <div class="weather-icon-lg" id="weatherIcon"></div>
+                <div class="weather-info">
+                    <div class="weather-temp" id="weatherTemp"></div>
+                    <div class="weather-desc" id="weatherDesc"></div>
+                    <div class="weather-range" id="weatherRange"></div>
+                </div>
+            </div>
+            <div class="weather-detail" id="weatherDetail"></div>
+            <div class="temp-change" id="tempChange"></div>
+            <!-- Insights -->
+            <div class="insights-list" id="insightsList"></div>
+            <!-- 3-day forecast -->
+            <div class="forecast-row" id="forecastRow"></div>
+        </div>
+
+        <!-- Character Divider -->
+        <div class="kuromi-divider">
+            <span class="kuromi-divider-img"></span>
+            <span class="kuromi-divider-text">♡</span>
+        </div>
+
+        <!-- Courses Section -->
+        <div class="section-header">
+            <span class="section-icon">📚</span>
+            <span>课程表</span>
+            <span class="week-badge" id="weekBadge"></span>
+            <button class="section-add" id="addCourseBtn">+</button>
+        </div>
+        <div class="course-date-nav">
+            <button class="date-nav-btn" id="coursePrevDay">◀</button>
+            <span class="course-view-date" id="courseViewDate"></span>
+            <button class="course-back-today" id="courseBackToday">今天</button>
+            <button class="date-nav-btn" id="courseNextDay">▶</button>
+        </div>
+        <div class="course-list" id="courseList"></div>
+        <div class="empty-hint" id="courseEmpty">✨ 当天没有课程，自由安排时间吧</div>
+
+        <!-- Character Divider -->
+        <div class="kuromi-divider">
+            <span class="kuromi-divider-img"></span>
+            <span class="kuromi-divider-text">♡</span>
+        </div>
+
+        <!-- Todos Section -->
+        <div class="section-header">
+            <span class="section-icon">📋</span>
+            <span>待办列表</span>
+            <span class="section-count" id="todoCount"></span>
+            <button class="section-add" id="addTodoBtn">+</button>
+        </div>
+        <div class="todo-list" id="todoList"></div>
+        <div class="empty-hint" id="todoEmpty">✨ 暂时没有待办，享受当下吧</div>
+
+
+        <!-- Theme Switcher -->
+        <div class="theme-section">
+            <div class="section-header">
+                <span class="section-icon">🎨</span>
+                <span>主题切换</span>
+            </div>
+            <div class="theme-picker" id="themePicker">
+                <button data-theme="kuromi" class="theme-dot active" title="库洛米">
+                    <img src="/icons/kuromi_stamp_small.png" alt="库洛米">
+                    <span>库洛米</span>
+                </button>
+                <button data-theme="mymelody" class="theme-dot" title="美乐蒂">
+                    <img src="/icons/mymelody.png" alt="美乐蒂">
+                    <span>美乐蒂</span>
+                </button>
+                <button data-theme="cinnamoroll" class="theme-dot" title="玉桂狗">
+                    <img src="/icons/cinnamoroll_char.png" alt="玉桂狗">
+                    <span>玉桂狗</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Character Divider -->
+        <div class="kuromi-divider">
+            <span class="kuromi-divider-img"></span>
+            <span class="kuromi-divider-text">☁️</span>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <span>Made with 💖 for you</span>
+        </footer>
+    </div>
+
+    <!-- Todo Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="todoModal">
+            <h3 id="todoModalTitle">新建待办</h3>
+            <input type="text" id="todoTitle" placeholder="标题">
+            <textarea id="todoContent" placeholder="备注" rows="2"></textarea>
+            <input type="date" id="todoDueDate">
+            <div class="form-row">
+                <label><input type="checkbox" id="todoImportant"> 重要</label>
+                <select id="todoCategory">
+                    <option value="default">默认</option>
+                    <option value="study">学习</option>
+                    <option value="life">生活</option>
+                    <option value="work">工作</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+            <div class="modal-btns">
+                <button class="btn-cancel" id="todoCancel">取消</button>
+                <button class="btn-save" id="todoSave">保存</button>
+            </div>
+        </div>
+
+        <div class="modal" id="courseModal">
+            <h3 id="courseModalTitle">添加课程</h3>
+            <input type="text" id="courseName" placeholder="课程名称">
+            <div class="form-row">
+                <select id="courseDay">
+                    <option value="0">周一</option><option value="1">周二</option>
+                    <option value="2">周三</option><option value="3">周四</option>
+                    <option value="4">周五</option><option value="5">周六</option>
+                    <option value="6">周日</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <input type="time" id="courseStart" value="08:00">
+                <span>至</span>
+                <input type="time" id="courseEnd" value="09:30">
+            </div>
+            <input type="text" id="courseLocation" placeholder="地点">
+            <input type="text" id="courseTeacher" placeholder="教师">
+            <input type="text" id="courseNote" placeholder="备注">
+            <div class="modal-btns">
+                <button class="btn-cancel" id="courseCancel">取消</button>
+                <button class="btn-save" id="courseSave">保存</button>
+            </div>
+        </div>
+
+        <!-- Anniversary Modal -->
+        <div class="modal" id="anniversaryModal">
+            <h3>💕 设置纪念日</h3>
+            <input type="text" id="anniversaryLabel" placeholder="纪念日名称（如：在一起的日子）">
+            <input type="date" id="anniversaryDate">
+            <div class="modal-btns">
+                <button class="btn-cancel" id="anniversaryCancel">取消</button>
+                <button class="btn-save" id="anniversarySave">保存</button>
+            </div>
+        </div>
+
+        <!-- Period Modal -->
+        <div class="modal" id="periodModal">
+            <h3>🩸 经期管理</h3>
+            <div class="period-analysis" id="periodAnalysis"></div>
+            <div class="period-add-row">
+                <input type="date" id="periodDate" placeholder="选择日期">
+                <button class="btn-save" id="periodSave">记录本次</button>
+            </div>
+            <div class="period-history" id="periodHistory"></div>
+            <div class="modal-btns">
+                <button class="btn-cancel" id="periodCancel">关闭</button>
+            </div>
+        </div>
+
+        <!-- Calorie Modal -->
+        <div class="modal" id="calorieModal">
+            <h3>🍱 热量计算器</h3>
+            <div class="calorie-toolbar">
+                <select id="foodCategory"><option>全部</option></select>
+                <input type="text" id="foodSearch" placeholder="搜索食物...">
+            </div>
+            <div class="food-list" id="foodList"></div>
+            <div class="calorie-divider"></div>
+            <div class="calorie-plate" id="caloriePlate">
+                <div class="plate-empty">👆 点击上方食物添加到餐盘</div>
+            </div>
+            <div class="calorie-total" id="calorieTotal"></div>
+            <div class="calorie-presets" id="caloriePresets"></div>
+            <div class="calorie-actions">
+                <input type="text" id="presetName" placeholder="套餐名称（如：我的早餐）">
+                <button class="btn-save" id="presetSave">💾 存为套餐</button>
+            </div>
+            <div class="modal-btns">
+                <button class="btn-cancel" id="calorieCancel">关闭</button>
+                <button class="btn-save" id="calorieClear">清空餐盘</button>
+            </div>
+        </div>
+
+        <!-- Wheel Modal -->
+        <div class="modal" id="wheelModal">
+            <h3>🎡 饮食大转盘</h3>
+            <div class="wheel-spin-area">
+                <canvas class="wheel-canvas" id="wheelCanvas" width="300" height="300"></canvas>
+                <div class="wheel-pointer" id="wheelPointer">▼</div>
+                <div class="wheel-spin-filter">
+                    <span class="wheel-filter-label">筛选：</span>
+                    <select id="wheelSpinCategory"><option value="">全部</option></select>
+                    <button class="wheel-spin-btn" id="wheelSpinBtn">🎲 开始旋转</button>
+                </div>
+                <div class="wheel-result" id="wheelResult"></div>
+            </div>
+            <div class="wheel-actions">
+                <input type="text" id="wheelNewName" placeholder="添加新菜品...">
+                <select id="wheelNewCategory"><option value="其他">其他</option></select>
+                <button class="btn-save" id="wheelAddBtn">添加</button>
+            </div>
+            <div class="wheel-catalog" id="wheelCatalog">
+                <div class="wheel-catalog-header" id="wheelCatalogToggle">
+                    📋 菜品库（点击快速添加）<span class="wheel-catalog-arrow">▾</span>
+                </div>
+                <div class="wheel-catalog-body" id="wheelCatalogBody">
+                    <div class="wheel-catalog-cats" id="wheelCatalogCats"></div>
+                    <div class="wheel-catalog-items" id="wheelCatalogItems"></div>
+                </div>
+            </div>
+            <div class="wheel-cat-filter">
+                <select id="wheelCatFilter"><option value="全部">全部</option></select>
+                <input type="text" id="wheelSearch" placeholder="搜索已添加的菜品...">
+            </div>
+            <div class="wheel-item-list" id="wheelItemList"></div>
+            <div class="modal-btns">
+                <button class="btn-cancel" id="wheelCancel">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="bg-switcher" id="bgSwitcher" title="切换背景">🖼</button>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/push.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

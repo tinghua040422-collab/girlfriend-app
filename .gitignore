@@ -1,0 +1,89 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Database (auto-created on deploy)
+*.db
+*.db-journal
+*.db-wal
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cloudflare
+.cloudflare/
+
+# Weather cache
+.weather_cache/
+
+# Unused large icons (only exclude jpgs that aren't used backgrounds)
+frontend/icons/033*
+frontend/icons/05*
+frontend/icons/05*
+frontend/icons/07*
+frontend/icons/0a*
+frontend/icons/0b*
+frontend/icons/0e*
+frontend/icons/1a*
+frontend/icons/210*
+frontend/icons/275*
+frontend/icons/277*
+frontend/icons/27f*
+frontend/icons/3a*
+frontend/icons/3e*
+frontend/icons/4b*
+frontend/icons/608*
+frontend/icons/657*
+frontend/icons/67b*
+frontend/icons/7dd*
+frontend/icons/7f6*
+frontend/icons/83c*
+frontend/icons/886*
+frontend/icons/8e6*
+frontend/icons/8ee*
+frontend/icons/9aa*
+frontend/icons/9dd*
+frontend/icons/b15*
+frontend/icons/b8b*
+frontend/icons/b96*
+frontend/icons/bf5*
+frontend/icons/c08*
+frontend/icons/c64*
+frontend/icons/cinnamoroll.png
+frontend/icons/cinnamoroll_1.png
+frontend/icons/cinnamoroll_2.png
+frontend/icons/cinnamoroll_3.png
+frontend/icons/daergou.png
+frontend/icons/ddd*
+frontend/icons/f19*
+frontend/icons/f33*
+frontend/icons/f3b*
+frontend/icons/lace_*
+frontend/icons/库洛米*
+frontend/icons/星星*
+frontend/icons/美乐蒂*
+frontend/icons/高清*
+frontend/icons/0a2e9651ea5fe6860198f0bd68bfb520.jpg
+frontend/icons/210d47aee4c4d046f6f98a4d9dc2e303.jpg
+frontend/icons/275fabe78fcd2a8a4df57154633e1a00.jpg
+frontend/icons/3a5896e4b4a8156ee60550821bde7006.jpg
+frontend/icons/4b46a6f38aee2fbb32c7141171f3a0cb.jpg
+frontend/icons/6571c225be31879aa213b9d93b5acfa2.jpg
+frontend/icons/67bb975003ed1414f97631cbcf62dac2.jpg
+frontend/icons/7f669bd8e05e9d71d228d3cc420a390b.jpg
+frontend/icons/c647d16d6faf03d3aac420b9a0e25977.jpg
+frontend/icons/f1932b3dbf7b19820916238602973f4f.jpg
